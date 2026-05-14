@@ -15,7 +15,9 @@ services:
   app:
     build: .
     container_name: smarthome_app
-    restart: always
+    # --- ADD THIS LINE ---
+    restart: on-failure
+    # ---------------------
     depends_on:
       - db
     env_file:
